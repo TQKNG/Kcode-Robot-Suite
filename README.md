@@ -14,6 +14,18 @@ The launcher exposes four authenticated plugin demos.
 | Talk To Me | Mock video meetings with configurable AI notes, summaries, and action items. |
 | Where My Bot | Hotel delivery route planning and real-time service robot operations. |
 
+## Demo sandbox login
+
+The demo sandbox is available at <https://kcode-robot-suite.vercel.app>, with its login page at [`/login`](https://kcode-robot-suite.vercel.app/login).
+The demos run on mock services and sample data.
+
+| User name | Password |
+| --- | --- |
+| `admin` | `admin` |
+
+These credentials are temporary and for the demo sandbox only, including a local copy that you run for development.
+Do not reuse them for any real or production system.
+
 ## How it fits together
 
 `apps/web` is the Next.js host and composition root.
@@ -43,9 +55,7 @@ pnpm install
 pnpm dev
 ```
 
-Open the local URL printed by Next.js, then sign in from the login page.
-Use `admin` for both the username and password only for local development.
-These credentials are a development-only demo account and must not be used for production access.
+Open the local URL printed by Next.js, then sign in from the login page with the [demo sandbox login](#demo-sandbox-login).
 
 ## Verify changes
 
