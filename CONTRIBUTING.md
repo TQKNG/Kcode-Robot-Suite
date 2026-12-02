@@ -19,7 +19,10 @@ pnpm install
 pnpm dev
 ```
 
-Development sign-in uses `admin` / `admin`, which is for local use only.
+Sign in to your local copy with `admin` / `admin`.
+These credentials are temporary and for the demo sandbox only, including a local copy that you run for development.
+Do not reuse them for any real or production system.
+See [Demo sandbox login](README.md#demo-sandbox-login) for the hosted sandbox.
 
 ## Verify your change
 
