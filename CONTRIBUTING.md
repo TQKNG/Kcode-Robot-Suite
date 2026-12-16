@@ -55,6 +55,7 @@ Release notes and version numbers are generated from these messages, so keep the
 5. Wait for the `verify` check to pass and address review comments.
 
 The pull request template in `.github/` lists the details to include.
+Codex also posts advisory review feedback on ready pull requests from branches in this repository; see [Codex pull request review](docs/codex-review.md).
 
 ## Releases
 
