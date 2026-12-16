@@ -17,12 +17,13 @@ This setting is enabled for this repository, and it must stay enabled for releas
 3. Commits of other types, such as `ci`, `chore`, `docs` and `test`, do not create a release pull request on their own.
 4. Commits that do not follow Conventional Commits are skipped.
 5. Review the release pull request, including its changelog and version number.
-6. Merge the release pull request. release-please then creates the `vX.Y.Z` tag and the GitHub release.
+6. Merge the release pull request. release-please then creates the `kcode-demo-sandbox-vX.Y.Z` tag and the GitHub release.
 
 ## Versions
 
-The repository starts at version `0.1.0`, which is recorded in both `package.json` and `.release-please-manifest.json`.
-No `v0.1.0` tag or GitHub release exists yet, so no release has been published.
+The latest released version is recorded in `.release-please-manifest.json`, and the root `package.json` carries the same value.
+Published versions are listed on the [GitHub releases page](https://github.com/TQKNG/Kcode-Robot-Suite/releases).
+Tags include the package name, such as `kcode-demo-sandbox-v0.1.1`.
 While the version is below `1.0.0`, a `feat` commit raises the minor version, a `fix` commit raises the patch version, and a breaking change raises the major version to `1.0.0`.
 
 ## Changing the version by hand
@@ -32,12 +33,14 @@ To force a specific version, use a `Release-As: x.y.z` footer in a commit messag
 
 ## Changelog
 
-release-please creates `CHANGELOG.md` in the first release pull request and adds each later release above the existing entries.
+release-please maintains `CHANGELOG.md` and adds each release above the existing entries.
 Do not edit `CHANGELOG.md` by hand.
 
 ## Deployment
 
-No deployment is configured.
-The only workflows are `CI` and `Release Please`, so nothing runs after a release is published.
+Vercel deploys the app through its GitHub integration, not through a workflow in this repository.
+Pull requests get preview deployments, and `master` is deployed to production at <https://kcode-robot-suite.vercel.app>.
+Deployment follows pushes, so merging into `master` deploys the change before any release is published.
+Publishing a release does not start a separate deployment.
 Releases created with the default `GITHUB_TOKEN` do not trigger other workflows.
-If a deployment is added later, call it directly from the release workflow, or use a GitHub App or fine-grained token so that a published release starts it.
+If a workflow needs to run on release, call it directly from the release workflow, or use a GitHub App or fine-grained token.
