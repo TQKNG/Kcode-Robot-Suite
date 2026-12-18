@@ -137,3 +137,8 @@ test('Home Repo token is confined to preparation job with no PR checkout or Code
   assert.doesNotMatch(reviewJobs, /CODEX_REVIEW_INSTRUCTIONS_TOKEN|sparse-checkout/);
   assert.match(reviewJobs, /permission-profile: ':read-only'/);
 });
+
+test('the Codex Action explicitly selects GPT-6 Sol', async () => {
+  const workflow = (await fs.readFile(path.join(__dirname, '../workflows/codex-review.yml'), 'utf8')).replaceAll('\r\n', '\n');
+  assert.match(workflow, /uses: openai\/codex-action@[^\n]+\n        with:\n(?: {10}[^\n]*\n)*? {10}model: gpt-6-sol\n/);
+});
