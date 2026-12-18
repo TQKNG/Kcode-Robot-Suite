@@ -55,7 +55,8 @@ New commits cancel older runs for the same PR.
 The review reads the exact PR head commit and compares it with the event's base revision using the merge-base diff.
 Codex runs with read-only filesystem access and the action's `drop-sudo` protection, without dependency installation or execution of PR code.
 It must disclose that it did not run application checks; consult the separate CI run for their results.
-The action retains its default model and CLI selection; its workflow dependency is pinned to a reviewed commit.
+The workflow selects GPT-6 Sol (`gpt-6-sol`) through the Codex Action's `model` input.
+The OpenAI API project used by the workflow needs access to this model and available quota.
 
 A separate job with `pull-requests: write` publishes the final response, with no repository checkout.
 It updates one marked conversation comment and skips feedback if the PR has closed, become a draft or changed head/base revision.
