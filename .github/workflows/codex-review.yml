@@ -171,6 +171,7 @@ jobs:
         with:
           openai-api-key: ${{ secrets.OPENAI_API_KEY }}
           working-directory: reviewed-repo
+          model: gpt-6-sol
           permission-profile: ':read-only'
           safety-strategy: drop-sudo
           prompt: |
